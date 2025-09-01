@@ -1,0 +1,17 @@
+import mongoose from 'mongoose';
+
+const bookingSchema = new mongoose.Schema(
+  {
+    vehicleId: { type: mongoose.Schema.Types.ObjectId, ref: 'Vehicle', required: true, index: true },
+    fromPincode: { type: String, required: true },
+    toPincode: { type: String, required: true },
+    startTime: { type: Date, required: true, index: true },
+    endTime: { type: Date, required: true, index: true },
+    customerId: { type: String, required: true },
+  },
+  { timestamps: true }
+);
+
+bookingSchema.index({ vehicleId: 1, startTime: 1, endTime: 1 });
+
+export default mongoose.model('Booking', bookingSchema);
